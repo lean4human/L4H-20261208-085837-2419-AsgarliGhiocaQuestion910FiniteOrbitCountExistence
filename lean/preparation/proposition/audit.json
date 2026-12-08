@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "prime_field",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "Fact p.Prime enforces primality and ZMod p is the prime field.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "The outer quantifier ranges over arbitrary prime p.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "polynomial_degree",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "Polynomial.natDegree agrees with ordinary degree on the admitted polynomials. Zero and constant polynomials fail this bound.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "The target ranges over all polynomials with coefficients in K.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "nonadditivity",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "The test uses the polynomial g evaluated on the entire closure.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "The negation of equality for every x,y is classically equivalent to the exhibited pair formulation.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "translated_family",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "Pointwise evaluation and translation implement g_lambda and Function.iterate denotes composition.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "The same parameter governs all iterates and every starting point.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "tuple_and_target",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "Fin s → K is an ordered tuple of length s, with a single separate common target in K.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "The size, tuple and target are existential for each fixed p and g and precede the parameter set.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "strict_hits",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "Iteration ends at the same beta for each index; no simultaneous-time condition is imposed.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "One positive time is chosen independently for every index.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+      "clause": "finite_set",
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "definitions": "Set.Finite allows an empty parameter set and imposes no upper bound on the number of possible hit times.",
+      "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+      "quantifiers": "There are finitely many parameter values satisfying the full condition, for the chosen tuple and beta.",
+      "scope_and_credit": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be19b6e9c4b643ca1269c0ef9de44408b60129235bf08ace1b99eb57d921a51b",
+  "repository": "lean4human/L4H-20261208-085837-2419-AsgarliGhiocaQuestion910FiniteOrbitCountExistence",
+  "reviewer_operation": "site-review-Jkg6VCH4FartjrRNeQQ4Jaa-XafM5jT0TXQMPwiPQO0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Asgarli and Ghioca, arXiv:2508.06279v2, §9.5, Question 9.10 (p. 35), asks for the smallest s at least two satisfying the finite-parameter condition of equation (9.5.1) on p. 34. The frozen manuscript expressly asks for the existence of such an s. Equation (9.5.1) refers to the family g_lambda(z)=g(z)+lambda defined immediately before it. The displayed iterate uses f_lambda as a notation slip. Section 1.1 defines positive integers and compositional iterates. Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial. For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time. ZMod p under Fact p.Prime is the prime field and its AlgebraicClosure carries all coefficients, points and parameters. Fin s indexes the tuple and permits independent witnesses n for each index. Set.Finite is finiteness of exactly the set in equation (9.5.1). Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families. The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+  "source_digest": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c",
+  "target_id": "proposition"
+}

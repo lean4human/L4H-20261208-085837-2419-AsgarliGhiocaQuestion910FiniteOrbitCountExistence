@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a prime $p$, let $K=\\overline{\\mathbb F}_p$.",
+      "id": "prime_field",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime $p$ is arbitrary and $\\deg g\\ge 2$.",
+      "id": "polynomial_degree",
+      "lean_fragment": "∀ (g : (AlgebraicClosure (ZMod p))[X]),\n      2 ≤ g.natDegree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial $g$ is nonadditive, meaning there exist $x,y\\in K$ with $g(x+y)\\ne g(x)+g(y)$.",
+      "id": "nonadditivity",
+      "lean_fragment": "(¬ ∀ x y : AlgebraicClosure (ZMod p), g.eval (x + y) = g.eval x + g.eval y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $g_\\lambda(z)=g(z)+\\lambda$ for $\\lambda\\in K$.",
+      "id": "translated_family",
+      "lean_fragment": "(fun z => g.eval z + parameter)^[n]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exists s\\in\\mathbb Z_{\\ge 2}\\ \\exists(\\alpha_1,\\ldots,\\alpha_s,\\beta)\\in K^{s+1},",
+      "id": "tuple_and_target",
+      "lean_fragment": "∃ s : ℕ, 2 ≤ s ∧\n        ∃ (α : Fin s → AlgebraicClosure (ZMod p)) (β : AlgebraicClosure (ZMod p)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with a positive time chosen independently for each starting point.",
+      "id": "strict_hits",
+      "lean_fragment": "∀ i : Fin s, ∃ n : ℕ, 0 < n ∧\n              (fun z => g.eval z + parameter)^[n] (α i) = β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert C_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)\\rvert<\\infty.",
+      "id": "finite_set",
+      "lean_fragment": "Set.Finite {parameter : AlgebraicClosure (ZMod p) |",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38fb21e0427dedbbbeee1b8d8ebc73ba86741007",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether every eligible polynomial has some finite tuple of at least two starting points and a common target whose parameter set is finite. A positive answer gives existence of a least admissible size by well-ordering.",
+      "credit": "Shamil Asgarli and Dragos Ghioca posed the least-size question in arXiv v1 (8 August 2025) and retained it in v2 (1 April 2026) and the journal publication. Their Example 9.11 tests the same starting triple and common target for two polynomial families. TrureTuring's fixed Question 9.9 refutation supplies a characteristic-two example with least size two for one polynomial.",
+      "motivation": "Section 9.5 extends the common-target condition from two starting points to arbitrarily many, with the size chosen separately for each polynomial.",
+      "statement": "For a prime $p$, let $K=\\overline{\\mathbb F}_p$. Fix $g\\in K[z]$ satisfying the assumptions and set $g_\\lambda(z)=g(z)+\\lambda$ for $\\lambda\\in K$. For $s\\ge 2$ and $\\alpha_1,\\ldots,\\alpha_s,\\beta\\in K$, define\n\n$$\nC_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)=\n\\bigl\\{\\lambda\\in K:\\ \\forall i\\in\\{1,\\ldots,s\\}\\ \\exists n_i\\in\\mathbb Z_{\\ge 1},\\\ng_\\lambda^{\\circ n_i}(\\alpha_i)=\\beta\\bigr\\}.\n$$\n\nIs the following true for every such $p$ and $g$?\n\n$$\n\\exists s\\in\\mathbb Z_{\\ge 2}\\ \\exists(\\alpha_1,\\ldots,\\alpha_s,\\beta)\\in K^{s+1},\\\n\\lvert C_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)\\rvert<\\infty.\n$$\n\nQuestion 9.10 asks for the least such $s$ for each fixed $p$ and $g$. The target here is the existence of an admissible $s$.",
+      "title": "Asgarli–Ghioca Question 9.10 on the existence of a finite number of starting points with finitely many common-target parameters"
+    },
+    "zh": {
+      "contribution": "该命题询问每个满足假设的多项式是否都能选出至少两个起点和一个共同目标，使参数集有限。若存在这样的元组，自然数的良序性即保证有最小起点数。",
+      "credit": "Shamil Asgarli 与 Dragos Ghioca 于 2025 年 8 月 8 日在 arXiv v1 提出最小值问题，v2 和期刊版均保留。例 9.11 用同一组三个起点和同一目标测试两个多项式族。TrureTuring 的固定版本反例给出一个特征二多项式，其最小值为二。",
+      "motivation": "第 9.5 节将两个起点的共同目标条件推广到任意多个起点，允许按多项式选择起点数。",
+      "statement": "设 $p$ 为素数，令 $K=\\overline{\\mathbb F}_p$。固定满足假设的 $g\\in K[z]$，对 $\\lambda\\in K$ 定义 $g_\\lambda(z)=g(z)+\\lambda$。对 $s\\ge 2$ 及 $\\alpha_1,\\ldots,\\alpha_s,\\beta\\in K$，定义\n\n$$\nC_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)=\n\\bigl\\{\\lambda\\in K:\\ \\forall i\\in\\{1,\\ldots,s\\}\\ \\exists n_i\\in\\mathbb Z_{\\ge 1},\\\ng_\\lambda^{\\circ n_i}(\\alpha_i)=\\beta\\bigr\\}.\n$$\n\n对每个这样的 $p$ 和 $g$，下式是否成立？\n\n$$\n\\exists s\\in\\mathbb Z_{\\ge 2}\\ \\exists(\\alpha_1,\\ldots,\\alpha_s,\\beta)\\in K^{s+1},\\\n\\lvert C_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)\\rvert<\\infty.\n$$\n\n问题 9.10 要求对每组固定的 $p$ 和 $g$ 求满足条件的最小 $s$。此处目标是这样的 $s$ 的存在性。",
+      "title": "Asgarli–Ghioca 问题 9.10 中有限个起点能否使共同目标的参数集有限"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085837-2419-AsgarliGhiocaQuestion910FiniteOrbitCountExistence",
+  "review_scope": {
+    "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+    "correspondence": {
+      "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+      "correspondence": "ZMod p under Fact p.Prime is the prime field and its AlgebraicClosure carries all coefficients, points and parameters. Fin s indexes the tuple and permits independent witnesses n for each index. Set.Finite is finiteness of exactly the set in equation (9.5.1).",
+      "definitions": "Equation (9.5.1) refers to the family g_lambda(z)=g(z)+lambda defined immediately before it. The displayed iterate uses f_lambda as a notation slip. Section 1.1 defines positive integers and compositional iterates.",
+      "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+      "reviewer": "site-review-Jkg6VCH4FartjrRNeQQ4Jaa-XafM5jT0TXQMPwiPQO0",
+      "scope": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families.",
+      "source_statement": "Asgarli and Ghioca, arXiv:2508.06279v2, §9.5, Question 9.10 (p. 35), asks for the smallest s at least two satisfying the finite-parameter condition of equation (9.5.1) on p. 34. The frozen manuscript expressly asks for the existence of such an s."
+    },
+    "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+    "domains": "All primes p and all eligible polynomials over the full algebraic closure of the field with p elements. All points and each parameter also lie in that closure.",
+    "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+    "preparer": "site-publication-38fb21e0427dedbbbeee1b8d8ebc73ba86741007",
+    "reviewer": "site-review-Jkg6VCH4FartjrRNeQQ4Jaa-XafM5jT0TXQMPwiPQO0",
+    "source_sha256": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c",
+    "target_digest": "0c93f37617ce44364e9357729f393f8f681a3dc7d4408b161742e8445780b421"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shamil Asgarli",
+      "Dragos Ghioca"
+    ],
+    "locator": "ArXiv v2, §9.5, Question 9.10, p. 35 (existence part). Equation (9.5.1), p. 34. Strict forward iteration in §1.1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Asgarli and Ghioca posed the least-size question in arXiv v1 and retained it in v2. Their Example 9.11 reports numerical evidence about two prescribed triples and a common target. The fixed TrureTuring Question 9.9 counterexample has an empty parameter set at $p=2$, $g(z)=z+(z^4+z)^3$, so this polynomial has least size $s=2$.",
+    "revision": "38fb21e0427dedbbbeee1b8d8ebc73ba86741007",
+    "sha256": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c"
+  },
+  "source_digest": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c",
+  "sources": {
+    "README.md": {
+      "sha256": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Field.ZMod\nimport Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Data.Set.Finite.Basic\nimport Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure\nimport Mathlib.Logic.Function.Iterate\n\nopen Function Polynomial\n\n/-- The existence question implicit in Asgarli–Ghioca Question 9.10, arXiv v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime],\n    ∀ (g : (AlgebraicClosure (ZMod p))[X]),\n      2 ≤ g.natDegree →\n      (¬ ∀ x y : AlgebraicClosure (ZMod p), g.eval (x + y) = g.eval x + g.eval y) →\n      ∃ s : ℕ, 2 ≤ s ∧\n        ∃ (α : Fin s → AlgebraicClosure (ZMod p)) (β : AlgebraicClosure (ZMod p)),\n          Set.Finite {parameter : AlgebraicClosure (ZMod p) |\n            ∀ i : Fin s, ∃ n : ℕ, 0 < n ∧\n              (fun z => g.eval z + parameter)^[n] (α i) = β}\n",
+    "state": "preparing",
+    "target_digest": "0c93f37617ce44364e9357729f393f8f681a3dc7d4408b161742e8445780b421"
+  },
+  "target_id": "proposition"
+}

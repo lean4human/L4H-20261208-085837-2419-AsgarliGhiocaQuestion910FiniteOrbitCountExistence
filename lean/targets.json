@@ -24,6 +24,30 @@
           "value": "肯定答案将证明问题 9.10 所求的最小起点数对题设范围内的每个多项式都存在。否定答案将给出一个多项式，使任意至少含两个起点的有限元组与任意共同目标都对应无穷多个参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The size s=2 is allowed and sizes zero and one are excluded. Starting points may repeat. Iteration time zero is excluded. Finiteness includes the empty set.",
+        "correspondence": {
+          "conclusion": "For each eligible pair (p,g), some integer s at least two, some s-tuple, and some common target give finitely many parameters for which each marked orbit hits that target at a positive time.",
+          "correspondence": "ZMod p under Fact p.Prime is the prime field and its AlgebraicClosure carries all coefficients, points and parameters. Fin s indexes the tuple and permits independent witnesses n for each index. Set.Finite is finiteness of exactly the set in equation (9.5.1).",
+          "definitions": "Equation (9.5.1) refers to the family g_lambda(z)=g(z)+lambda defined immediately before it. The displayed iterate uses f_lambda as a notation slip. Section 1.1 defines positive integers and compositional iterates.",
+          "hypotheses": "Fix any prime p and a polynomial of degree at least two over the algebraic closure of the prime field, whose evaluation is nonadditive. Question 9.10 places no other hypotheses on the polynomial.",
+          "reviewer": "site-review-Jkg6VCH4FartjrRNeQQ4Jaa-XafM5jT0TXQMPwiPQO0",
+          "scope": "Existence makes the least admissible s well-defined. The least-size question also asks to determine the value for each p and g. Question 9.9 fixes two starting points and universally quantifies the marked triple, asking for infinitude. Example 9.11 gives finite computations on two families.",
+          "source_statement": "Asgarli and Ghioca, arXiv:2508.06279v2, §9.5, Question 9.10 (p. 35), asks for the smallest s at least two satisfying the finite-parameter condition of equation (9.5.1) on p. 34. The frozen manuscript expressly asks for the existence of such an s."
+        },
+        "dependencies": "Independently elaborated the frozen target using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The TrureTuring declaration at 319003fd4fb142c40fd66dcc33ac1295944461b1 is cited as scoped background. The target imports Mathlib only.",
+        "domains": "All primes p and all eligible polynomials over the full algebraic closure of the field with p elements. All points and each parameter also lie in that closure.",
+        "evidence": {
+          "audit_sha256": "5b97fe06fccb5b14b6859fad6c04dc21f32fdd9a2a8209aec03681cc982104a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be19b6e9c4b643ca1269c0ef9de44408b60129235bf08ace1b99eb57d921a51b"
+        },
+        "nonvacuity": "At p=2 the fixed degree-twelve polynomial z+(z^4+z)^3 is nonadditive and its marked triple (0,1;omega) gives an empty set, so the domain is inhabited and the s=2 boundary is attained for one polynomial.",
+        "preparer": "site-publication-38fb21e0427dedbbbeee1b8d8ebc73ba86741007",
+        "reviewer": "site-review-Jkg6VCH4FartjrRNeQQ4Jaa-XafM5jT0TXQMPwiPQO0",
+        "source_sha256": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c",
+        "target_digest": "0c93f37617ce44364e9357729f393f8f681a3dc7d4408b161742e8445780b421"
+      },
       "source": {
         "authors": [
           "Shamil Asgarli",
@@ -35,7 +59,7 @@
         "revision": "38fb21e0427dedbbbeee1b8d8ebc73ba86741007",
         "sha256": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c93f37617ce44364e9357729f393f8f681a3dc7d4408b161742e8445780b421"
     }
   }

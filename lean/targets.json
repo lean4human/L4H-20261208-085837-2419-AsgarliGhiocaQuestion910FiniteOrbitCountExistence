@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-085837-2419-AsgarliGhiocaQuestion910FiniteOrbitCountExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a prime $p$, let $K=\\overline{\\mathbb F}_p$. Fix $g\\in K[z]$ satisfying the assumptions and set $g_\\lambda(z)=g(z)+\\lambda$ for $\\lambda\\in K$. For $s\\ge 2$ and $\\alpha_1,\\ldots,\\alpha_s,\\beta\\in K$, define\n\n$$\nC_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)=\n\\bigl\\{\\lambda\\in K:\\ \\forall i\\in\\{1,\\ldots,s\\}\\ \\exists n_i\\in\\mathbb Z_{\\ge 1},\\\ng_\\lambda^{\\circ n_i}(\\alpha_i)=\\beta\\bigr\\}.\n$$\n\nIs the following true for every such $p$ and $g$?\n\n$$\n\\exists s\\in\\mathbb Z_{\\ge 2}\\ \\exists(\\alpha_1,\\ldots,\\alpha_s,\\beta)\\in K^{s+1},\\\n\\lvert C_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)\\rvert<\\infty.\n$$\n\nQuestion 9.10 asks for the least such $s$ for each fixed $p$ and $g$. The target here is the existence of an admissible $s$.",
+          "title": "Asgarli–Ghioca Question 9.10 on the existence of a finite number of starting points with finitely many common-target parameters",
+          "value": "A positive answer establishes that the least number asked for in Question 9.10 exists for every polynomial in its domain. A negative answer would exhibit a polynomial for which every tuple of at least two starting points and every common target admit infinitely many parameters."
+        },
+        "zh": {
+          "statement": "设 $p$ 为素数，令 $K=\\overline{\\mathbb F}_p$。固定满足假设的 $g\\in K[z]$，对 $\\lambda\\in K$ 定义 $g_\\lambda(z)=g(z)+\\lambda$。对 $s\\ge 2$ 及 $\\alpha_1,\\ldots,\\alpha_s,\\beta\\in K$，定义\n\n$$\nC_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)=\n\\bigl\\{\\lambda\\in K:\\ \\forall i\\in\\{1,\\ldots,s\\}\\ \\exists n_i\\in\\mathbb Z_{\\ge 1},\\\ng_\\lambda^{\\circ n_i}(\\alpha_i)=\\beta\\bigr\\}.\n$$\n\n对每个这样的 $p$ 和 $g$，下式是否成立？\n\n$$\n\\exists s\\in\\mathbb Z_{\\ge 2}\\ \\exists(\\alpha_1,\\ldots,\\alpha_s,\\beta)\\in K^{s+1},\\\n\\lvert C_g(\\alpha_1,\\ldots,\\alpha_s;\\beta)\\rvert<\\infty.\n$$\n\n问题 9.10 要求对每组固定的 $p$ 和 $g$ 求满足条件的最小 $s$。此处目标是这样的 $s$ 的存在性。",
+          "title": "Asgarli–Ghioca 问题 9.10 中有限个起点能否使共同目标的参数集有限",
+          "value": "肯定答案将证明问题 9.10 所求的最小起点数对题设范围内的每个多项式都存在。否定答案将给出一个多项式，使任意至少含两个起点的有限元组与任意共同目标都对应无穷多个参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shamil Asgarli",
+          "Dragos Ghioca"
+        ],
+        "locator": "ArXiv v2, §9.5, Question 9.10, p. 35 (existence part). Equation (9.5.1), p. 34. Strict forward iteration in §1.1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Asgarli and Ghioca posed the least-size question in arXiv v1 and retained it in v2. Their Example 9.11 reports numerical evidence about two prescribed triples and a common target. The fixed TrureTuring Question 9.9 counterexample has an empty parameter set at $p=2$, $g(z)=z+(z^4+z)^3$, so this polynomial has least size $s=2$.",
+        "revision": "38fb21e0427dedbbbeee1b8d8ebc73ba86741007",
+        "sha256": "a55cd92d45d5279b1db0730c4f596bd3bfbdc633c149577654ef5bff06e7b17c"
+      },
+      "state": "preparing",
+      "target_digest": "0c93f37617ce44364e9357729f393f8f681a3dc7d4408b161742e8445780b421"
+    }
+  }
 }
